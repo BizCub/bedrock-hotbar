@@ -4,13 +4,10 @@ multiloader {
 
     configureLoaders {
         addDependency(
-            dependency = getSimpleConfigLibDep(),
+            dependency = getSimpleConfigLibDep("3.0"),
             isPublishDepEnabled = true
         )
-        if (isFabric) addDependency(
-            dependency = "maven.modrinth:smooth-scroll:${getDep("smooth-scroll", true)}"
-        )
-        if (!isForge && !isCommon) {
+        if (isNeoForge) {
             val appleskin = getDep("appleskin").split("+")
             addDependency(
                 dependency = "squeek.appleskin:appleskin-${mod.loader}:${appleskin[1]}-${appleskin[0]}",
@@ -19,6 +16,10 @@ multiloader {
         }
 
         if (isFabric) {
+            addOptionalDependency(
+                modrinthProject = "smooth-scroll",
+                configuration = "runtimeOnly"
+            )
             addDependency(
                 dependency = "net.fabricmc:fabric-loader:${getDep("fabric")}"
             )

@@ -2,10 +2,9 @@ package io.github.bizcub.bedrockHotbar.mixin;
 
 import io.github.bizcub.bedrockHotbar.Main;
 import io.github.bizcub.bedrockHotbar.config.Config;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -22,12 +21,12 @@ public abstract class RenderBottomOfTextureMixin {
     @Final @Shadow private static Identifier HOTBAR_SELECTION_SPRITE;
 
     @Inject(method = "extractItemHotbar", at = @At(value = "TAIL"))
-    private void renderTexture(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void renderTexture(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!Config.get().renderTexture()) return;
 
         int selectedSlot = getCameraPlayer().getInventory().getSelectedSlot();
         int x = graphics.guiWidth() / 2 - 91 - 1 + selectedSlot * 20;
         int y = Main.operation(graphics.guiHeight());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SELECTION_SPRITE, 24, 23, 0, 0, x, y, 24, 1);
+        graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SELECTION_SPRITE, 24, 23, 0, 0, x, y, 24, 1);
     }
 }

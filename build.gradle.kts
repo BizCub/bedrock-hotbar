@@ -8,10 +8,9 @@ multiloader {
             isPublishDepEnabled = true
         )
         if (isNeoForge) {
-            val appleskin = getDep("appleskin").split("+")
-            addDependency(
-                dependency = "squeek.appleskin:appleskin-${mod.loader}:${appleskin[1]}-${appleskin[0]}",
-                repository = "maven.ryanliptak.com",
+            addOptionalDependency(
+                modrinthProject = "appleskin",
+                configuration = "runtimeOnly"
             )
         }
 

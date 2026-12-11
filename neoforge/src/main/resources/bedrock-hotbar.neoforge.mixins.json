@@ -9,9 +9,7 @@
         "ChatComponentMixin",
         "ContextualBarRendererMixin",
         "GuiMixin",
-        "RenderBottomOfTextureMixin"
-    ],
-    "mixins": [
+        "RenderBottomOfTextureMixin",
         "AppleskinCompat"
     ]
 }

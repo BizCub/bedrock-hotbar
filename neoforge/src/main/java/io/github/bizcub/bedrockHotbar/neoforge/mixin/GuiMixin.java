@@ -1,4 +1,4 @@
-package io.github.bizcub.bedrockHotbar.mixin;
+package io.github.bizcub.bedrockHotbar.neoforge.mixin;
 
 import io.github.bizcub.bedrockHotbar.Main;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public class GuiMixin {
 
     @Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;guiHeight()I"), method = {
-            "extractPlayerHealth", "extractSelectedItemName", "extractOverlayMessage", "extractVehicleHealth", "extractItemHotbar"
+            "extractHealthLevel", "extractArmorLevel", "extractFoodLevel", "extractAirLevel", "extractSelectedItemName(Lnet/minecraft/client/gui/GuiGraphicsExtractor;I)V","extractOverlayMessage", "extractVehicleHealth", "extractItemHotbar"
     })
     private int offsetMountHealth(GuiGraphicsExtractor instance) {
         return Main.operation(instance.guiHeight());

@@ -1,4 +1,4 @@
-package io.github.bizcub.bedrockHotbar.mixin;
+package io.github.bizcub.bedrockHotbar.neoforge.mixin;
 
 import io.github.bizcub.bedrockHotbar.Main;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

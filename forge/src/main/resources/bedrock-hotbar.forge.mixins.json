@@ -1,14 +1,12 @@
 {
+    "parent": "bedrock-hotbar.common.mixins.json",
     "required": true,
     "compatibilityLevel": "JAVA_17",
-    "package": "io.github.bizcub.bedrockHotbar.mixin",
+    "package": "io.github.bizcub.bedrockHotbar.forge.mixin",
     "injectors": {
         "defaultRequire": 1
     },
     "client": [
-        "ChatComponentMixin",
-        "ContextualBarRendererMixin",
-        "GuiMixin",
-        "RenderBottomOfTextureMixin"
+        "GuiMixin"
     ]
 }

@@ -1,4 +1,4 @@
-package io.github.bizcub.bedrockHotbar.mixin;
+package io.github.bizcub.bedrockHotbar.fabric.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 

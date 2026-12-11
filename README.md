@@ -7,3 +7,6 @@ The mod makes the hotbar offset in Java Edition the same as in Bedrock Edition w
 
 ## Usage
 Simple Config Lib lets you change the hotbar offset in the settings screen or in the config file. On Fabric, use Mod Menu to open the settings screen. The mod renders the bottom of the selected-slot texture so it works with resource packs that change the hotbar.
+
+## Compatibility
+On NeoForge, [AppleSkin](https://modrinth.com/mod/appleskin) HUD overlays follow the hotbar offset when both mods are present.

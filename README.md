@@ -6,4 +6,4 @@ The mod makes the hotbar offset in Java Edition the same as in Bedrock Edition w
 ![preview](https://cdn.modrinth.com/data/X1OsYLs1/images/fcdc8b39c206e259ad4dfbdcd968cdbcdc05391b.jpeg)
 
 ## Usage
-The mod currently has a settings menu that can be used if you install Cloth Config and ModMenu for Fabric. In the settings window, you can change the hotbar offset, and this can also be done by changing the value in the config file. Since version 1.1, the mod renders the bottom of the texture of the selected item, which allows it to be used with resource packs that change the hotbar
+Simple Config Lib lets you change the hotbar offset in the settings screen or in the config file. On Fabric, use Mod Menu to open the settings screen. The mod renders the bottom of the selected-slot texture so it works with resource packs that change the hotbar.

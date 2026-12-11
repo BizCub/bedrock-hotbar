@@ -8,17 +8,11 @@ multiloader {
             isPublishDepEnabled = true
         )
         if (isNeoForge) {
-            addOptionalDependency(
-                modrinthProject = "appleskin",
-                configuration = "runtimeOnly"
-            )
+            addOptionalDependency("appleskin")
         }
 
         if (isFabric) {
-            addOptionalDependency(
-                modrinthProject = "smooth-scroll",
-                configuration = "runtimeOnly"
-            )
+            addOptionalDependency("smooth-scroll")
             addDependency(
                 dependency = "net.fabricmc.fabric-api:fabric-api:${getDep("fabric-api")}",
                 isPublishDepEnabled = true,

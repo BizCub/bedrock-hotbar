@@ -14,13 +14,7 @@ multiloader {
         if (isFabric) {
             addOptionalDependency("smooth-scroll")
             addDependency(
-                dependency = "net.fabricmc.fabric-api:fabric-api:${getDep("fabric-api")}",
-                isPublishDepEnabled = true,
-                isPublishDepRequired = true
-            )
-            addDependency(
-                dependency = "com.terraformersmc:modmenu:${getDep("modmenu")}",
-                repository = "maven.terraformersmc.com/releases",
+                dependency = getModMenuDep(),
                 isPublishDepEnabled = true
             )
         }

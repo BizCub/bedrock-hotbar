@@ -1,12 +1,4 @@
 {
-    "text.autoconfig.bedrock_hotbar.title": "Hotbar Settings",
-    "text.autoconfig.bedrock_hotbar.option.offset": "Hotbar offset",
-    "text.autoconfig.bedrock_hotbar.option.renderTexture": "Render bottom of texture",
-    "text.autoconfig.bedrock_hotbar.option.renderTexture.@Tooltip": "Whether to show the bottom of the hotbar selection texture",
-    "text.autoconfig.bedrock_hotbar.option.xpLevelMode": "Experience level display type",
-    "text.autoconfig.bedrock_hotbar.option.xpLevelMode.@Tooltip": "Display experience level with ...",
-    "text.autoconfig.bedrock_hotbar.option.chatOffset": "Offset chat",
-
     "text.bedrock_hotbar.group.general": "Hotbar Settings",
     "text.bedrock_hotbar.option.offset": "Hotbar offset",
     "text.bedrock_hotbar.option.renderTexture": "Render bottom of texture",
@@ -14,7 +6,6 @@
     "text.bedrock_hotbar.option.xpLevelMode": "Experience level display type",
     "text.bedrock_hotbar.option.xpLevelMode.tooltip": "Display experience level with ...",
     "text.bedrock_hotbar.option.chatOffset": "Offset chat",
-
     "text.bedrock_hotbar.enum.XpLevelMode.SHADOW": "Shadow",
     "text.bedrock_hotbar.enum.XpLevelMode.OUTLINE": "Outline"
 }

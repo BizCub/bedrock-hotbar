@@ -1,12 +1,4 @@
 {
-    "text.autoconfig.bedrock_hotbar.title": "Настройки панели быстрого доступа",
-    "text.autoconfig.bedrock_hotbar.option.offset": "Смещение панели быстрого доступа",
-    "text.autoconfig.bedrock_hotbar.option.renderTexture": "Отображать нижнюю часть текстуры",
-    "text.autoconfig.bedrock_hotbar.option.renderTexture.@Tooltip": "Показывать ли нижнюю часть текстуры выбора на панели быстрого доступа",
-    "text.autoconfig.bedrock_hotbar.option.xpLevelMode": "Тип отображения уровня опыта",
-    "text.autoconfig.bedrock_hotbar.option.xpLevelMode.@Tooltip": "Отображать уровень опыта с ...",
-    "text.autoconfig.bedrock_hotbar.option.chatOffset": "Смещать чат",
-
     "text.bedrock_hotbar.group.general": "Настройки панели быстрого доступа",
     "text.bedrock_hotbar.option.offset": "Смещение панели быстрого доступа",
     "text.bedrock_hotbar.option.renderTexture": "Отображать нижнюю часть текстуры",
@@ -14,9 +6,7 @@
     "text.bedrock_hotbar.option.xpLevelMode": "Тип отображения уровня опыта",
     "text.bedrock_hotbar.option.xpLevelMode.tooltip": "Отображать уровень опыта с ...",
     "text.bedrock_hotbar.option.chatOffset": "Смещать чат",
-
     "text.bedrock_hotbar.enum.XpLevelMode.SHADOW": "Тень",
     "text.bedrock_hotbar.enum.XpLevelMode.OUTLINE": "Контур",
-
     "modmenu.descriptionTranslation.bedrock_hotbar": "Мод делает панель быстрого доступа в Java Edition такой же, как в Bedrock Edition"
 }

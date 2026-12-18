@@ -1,32 +1,30 @@
 package io.github.bizcub.bedrockHotbar.mixin;
 
-import io.github.bizcub.bedrockHotbar.Main;
 import io.github.bizcub.bedrockHotbar.config.Config;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Hud.class)
+@Mixin(GuiGraphicsExtractor.class)
 public abstract class RenderBottomOfTextureMixin {
 
-    @Shadow protected abstract Player getCameraPlayer();
-    @Final @Shadow private static Identifier HOTBAR_SELECTION_SPRITE;
+    @Unique
+    private static final Identifier bedrockHotbar$selection = Identifier.withDefaultNamespace("hud/hotbar_selection");
 
-    @Inject(method = "extractItemHotbar", at = @At(value = "TAIL"))
-    private void renderTexture(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if (!Config.get().renderTexture()) return;
+    @Shadow
+    public abstract void blitSprite(GuiPipeline guiPipeline, Identifier location, int spriteWidth, int spriteHeight,
+                                    int textureX, int textureY, int x, int y, int width, int height);
 
-        int selectedSlot = getCameraPlayer().getInventory().getSelectedSlot();
-        int x = graphics.guiWidth() / 2 - 91 - 1 + selectedSlot * 20;
-        int y = Main.operation(graphics.guiHeight());
-        graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SELECTION_SPRITE, 24, 23, 0, 0, x, y, 24, 1);
+    @Inject(method = "blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", at = @At("RETURN"))
+    private void renderTexture(GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, CallbackInfo ci) {
+        if (bedrockHotbar$selection.equals(location) && Config.get().renderTexture()) {
+            blitSprite(guiPipeline, location, width, height, 0, 0, x, y + height, width, 1);
+        }
     }
 }

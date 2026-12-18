@@ -11,9 +11,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public class GuiMixin {
 
     @Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;guiHeight()I"), method = {
-            "extractPlayerHealth", "extractSelectedItemName", "extractOverlayMessage", "extractVehicleHealth", "extractItemHotbar"
+            "extractPlayerHealth", "extractSelectedItemName", "extractOverlayMessage",
+            "extractVehicleHealth", "extractItemHotbar", "enableMask"
     })
-    private int offsetMountHealth(GuiGraphicsExtractor instance) {
+    private int offsetGuiHeight(GuiGraphicsExtractor instance) {
         return Main.operation(instance.guiHeight());
     }
 }
